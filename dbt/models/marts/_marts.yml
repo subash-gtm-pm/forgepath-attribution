@@ -1,0 +1,93 @@
+version: 2
+
+models:
+  - name: fct_opportunities
+    description: One row per CRM opportunity. Revenue is amount only when the stage is closed_won.
+    columns:
+      - name: opportunity_id
+        data_tests:
+          - unique
+          - not_null
+      - name: stage
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["closed_won", "closed_lost", "discovery", "evaluation", "negotiation"]
+      - name: amount
+        data_tests: [not_null]
+      - name: is_synthetic
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true]
+                quote: false
+  - name: fct_touch_credits
+    description: >
+      One row per opportunity, touch, scope, lookback, and rule-based model.
+      Time decay also varies by half-life. Credit sums to 1 inside that grain.
+      Sourced keeps touches at or before opportunity create. Influenced keeps
+      touches through close, or through the as-of timestamp when the deal is open.
+    columns:
+      - name: opportunity_id
+        data_tests: [not_null]
+      - name: model_name
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["first_touch", "last_touch", "linear", "u_shaped", "w_shaped", "time_decay"]
+      - name: scope_name
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["sourced", "influenced"]
+      - name: channel
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - paid_search
+                  - paid_social
+                  - organic_search
+                  - content
+                  - webinar
+                  - outbound_email
+                  - sdr
+                  - direct
+                  - partner
+                  - unattributed
+      - name: credit
+        data_tests: [not_null]
+  - name: fct_channel_attribution
+    description: >
+      Channel rollup of every model, including Markov and Shapley. Dollars
+      include an unattributed bucket so each model reconciles to CRM totals.
+    columns:
+      - name: model_name
+        data_tests: [not_null]
+      - name: channel
+        data_tests: [not_null]
+  - name: fct_reconciliation
+    description: Attributed dollars and opportunity counts versus CRM totals. Gaps must be under five cents.
+    columns:
+      - name: model_name
+        data_tests: [not_null]
+      - name: revenue_gap
+        data_tests: [not_null]
+  - name: fct_unit_economics
+    description: >
+      CAC, ROAS, cost per opportunity, and payback by channel. Cost is fiscal-year
+      media plus program cost and does not change with the lookback. Credit does.
+      Unattributed is excluded here because it has no invoice.
+    columns:
+      - name: channel
+        data_tests: [not_null]
+      - name: cost
+        data_tests: [not_null]
+  - name: fct_data_quality
+    description: Identity match rate and opportunities with no touch inside the default sourced window.
+    columns:
+      - name: ad_clicks
+        data_tests: [not_null]

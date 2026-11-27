@@ -1,0 +1,31 @@
+name: Bug report
+description: Something in the demo, the models, or the dashboard is wrong.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: Commands, model, scope, and lookback.
+      value: |
+        make demo
+    validations:
+      required: true
+  - type: input
+    id: seed
+    attributes:
+      label: FORGEPATH_SEED
+      value: "42"

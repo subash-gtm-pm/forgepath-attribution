@@ -1,0 +1,11 @@
+opportunity_id,account_id,touch_id,occurred_at,days_before_anchor,touch_type,channel,campaign_id,campaign_name,amount,stage,scope_name,lookback_days,simulation_archetype,industry,anchor_at
+opp_one,acc_fixture,t1,2026-06-01 12:00:00,0,demo_request,direct,camp_fixture,Fixture campaign,100,closed_won,sourced,180,fixture,Healthcare,2026-06-01 12:00:00
+opp_two,acc_fixture,t1,2026-05-22 12:00:00,10,ad_click,paid_search,camp_fixture,Fixture campaign,100,closed_won,sourced,180,fixture,Healthcare,2026-06-01 12:00:00
+opp_two,acc_fixture,t2,2026-06-01 12:00:00,0,meeting,sdr,camp_fixture,Fixture campaign,100,closed_won,sourced,180,fixture,Healthcare,2026-06-01 12:00:00
+opp_four,acc_fixture,t1,2026-04-22 12:00:00,40,ad_click,paid_social,camp_fixture,Fixture campaign,200,closed_won,sourced,180,fixture,Healthcare,2026-06-01 12:00:00
+opp_four,acc_fixture,t2,2026-05-12 12:00:00,20,email_reply,outbound_email,camp_fixture,Fixture campaign,200,closed_won,sourced,180,fixture,Healthcare,2026-06-01 12:00:00
+opp_four,acc_fixture,t3,2026-05-22 12:00:00,10,content_download,content,camp_fixture,Fixture campaign,200,closed_won,sourced,180,fixture,Healthcare,2026-06-01 12:00:00
+opp_four,acc_fixture,t4,2026-06-01 12:00:00,0,meeting,sdr,camp_fixture,Fixture campaign,200,closed_won,sourced,180,fixture,Healthcare,2026-06-01 12:00:00
+opp_overlap,acc_fixture,t1,2026-05-17 12:00:00,15,email_reply,outbound_email,camp_fixture,Fixture campaign,50,closed_won,sourced,180,fixture,Healthcare,2026-06-01 12:00:00
+opp_overlap,acc_fixture,t2,2026-05-24 12:00:00,8,content_download,content,camp_fixture,Fixture campaign,50,closed_won,sourced,180,fixture,Healthcare,2026-06-01 12:00:00
+opp_overlap,acc_fixture,t3,2026-05-31 12:00:00,1,meeting,sdr,camp_fixture,Fixture campaign,50,closed_won,sourced,180,fixture,Healthcare,2026-06-01 12:00:00

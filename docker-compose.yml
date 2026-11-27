@@ -1,0 +1,13 @@
+services:
+  forgepath:
+    build: .
+    ports:
+      - "8741:8741"
+    # Demo is offline after the image build. It writes the warehouse inside
+    # the container, then the dashboard serves that file.
+    command:
+      [
+        "bash",
+        "-lc",
+        "make demo && python -m streamlit run dashboard/app.py --server.address 0.0.0.0 --server.port 8741",
+      ]

@@ -1,0 +1,46 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      Source-system extracts for the fictional company Lumenforge. Every row is
+      synthetic. On DuckDB these are parquet views created at the start of the
+      run. On Snowflake or BigQuery, load the same files into this schema first.
+    schema: raw
+    tables:
+      - name: accounts
+        description: CRM accounts. Domain is the company email domain.
+      - name: contacts
+        description: CRM contacts. Email is the person key.
+      - name: opportunities
+        description: CRM opportunities, including open, lost, and closed-won.
+      - name: opportunity_contact_roles
+        description: Buying committee. One primary contact per opportunity.
+      - name: ad_clicks
+        description: >
+          Google Ads and LinkedIn Ads clicks. No account id. Stitch on gclid
+          or li_fat_id. Duplicate click ids are injected on purpose.
+      - name: ad_spend_daily
+        description: Daily media spend. This is the invoice, not a sum of a sample.
+      - name: web_sessions
+        description: First-party web sessions, including landing sessions from ads.
+      - name: webinar_attendance
+        description: Hallway (fictional webinar platform) registrations and attendance.
+      - name: email_events
+        description: Northstar (fictional sequencer) sends, opens, and replies.
+      - name: sdr_meetings
+        description: CRM meetings. Held = false rows are no-shows.
+      - name: identity_links
+        description: >
+          Observed links from form fills and known users. A link is retroactive
+          for that cookie or click id, which is how a CDP graph behaves.
+      - name: cost_centers_monthly
+        description: People and program cost that does not live in an ad platform.
+  - name: derived
+    description: >
+      Scores written by the Python Markov and Shapley job. Empty until
+      `python -m forgepath.run_data_driven` has run.
+    schema: derived
+    tables:
+      - name: channel_credits
+        description: Channel-level data-driven credits, one row per model, scope, lookback, outcome, channel.

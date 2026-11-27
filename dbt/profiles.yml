@@ -1,0 +1,33 @@
+# Dev runs on DuckDB with no warehouse account.
+# Snowflake and BigQuery are real targets: install the matching adapter
+# (dbt-snowflake or dbt-bigquery) and export the env vars, then
+# `dbt build --target snowflake` or `--target bigquery`.
+# Raw tables must already exist in those warehouses; the DuckDB target
+# builds them from parquet in on-run-start. See docs/runbook.md.
+
+forgepath:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', '../data/warehouse.duckdb') }}"
+      schema: main
+      threads: 4
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', '') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', '') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD', '') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'TRANSFORMER') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'FORGEPATH') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'TRANSFORMING') }}"
+      schema: analytics
+      threads: 8
+    bigquery:
+      type: bigquery
+      method: service-account
+      project: "{{ env_var('BIGQUERY_PROJECT', '') }}"
+      dataset: "{{ env_var('BIGQUERY_DATASET', 'forgepath') }}"
+      keyfile: "{{ env_var('BIGQUERY_KEYFILE', '') }}"
+      location: "{{ env_var('BIGQUERY_LOCATION', 'US') }}"
+      threads: 8

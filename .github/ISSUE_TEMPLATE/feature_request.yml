@@ -1,0 +1,30 @@
+name: Feature request
+description: A change to the models, the marts, or the CMO view.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The decision this would help
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - attribution math
+        - identity stitching
+        - synthetic data
+        - dashboard
+        - warehouse portability
+        - docs
+    validations:
+      required: true

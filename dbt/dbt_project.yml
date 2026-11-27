@@ -1,0 +1,52 @@
+name: forgepath
+version: "1.0.0"
+config-version: 2
+profile: forgepath
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages", "logs"]
+
+on-run-start:
+  - "{{ setup_external_sources() }}"
+
+vars:
+  as_of_date: "2026-10-15"
+  as_of_timestamp: "2026-10-15 23:59:59"
+  lookback_days_list: [90, 180, 365]
+  default_lookback_days: 180
+  half_life_days_list: [7, 14, 30]
+  default_half_life_days: 14
+  gross_margin: 0.78
+  # Position-based weights. Kept here so a CMO review can see the policy.
+  u_shape_end: 0.4
+  u_shape_middle: 0.2
+  w_shape_key: 0.3
+  w_shape_middle: 0.1
+
+models:
+  forgepath:
+    +materialized: table
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: table
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts
+    qa:
+      +materialized: table
+      +schema: qa
+      +tags: ["fixture"]
+
+seeds:
+  forgepath:
+    +schema: qa
+    +quote_columns: false
