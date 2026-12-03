@@ -2,7 +2,7 @@
 
 [![Python](https://img.shields.io/badge/python-3.12-3776AB)](https://www.python.org/)
 [![dbt](https://img.shields.io/badge/dbt-1.10%20%2B%20DuckDB-FF694B)](https://www.getdbt.com/)
-[![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF)](.github/workflows/ci.yml)
+[![CI](https://github.com/subash-gtm-pm/forgepath-attribution/actions/workflows/ci.yml/badge.svg)](https://github.com/subash-gtm-pm/forgepath-attribution/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Forgepath is the pipeline-attribution system for **Lumenforge**, a fictional
