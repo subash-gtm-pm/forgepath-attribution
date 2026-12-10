@@ -33,6 +33,12 @@ OUTPUT_COLUMNS = [
 
 
 def _lock(amounts: dict[str, float], total: float) -> dict[str, float]:
+    """Scale channel dollars so they sum to ``total`` exactly.
+
+    The shares are probabilities. Multiplying them by money leaves a
+    fraction of a cent. That cent is added to the largest channel so the
+    reconciliation test can use a five-cent tolerance instead of a fuzzy one.
+    """
     if not amounts:
         return {}
     current = sum(amounts.values())

@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+# W-shape's middle milestone. Ad clicks and plain page views are not
+# engagement: they did not ask for anything. A reply, a download, a webinar,
+# a demo, or a held meeting did.
 ENGAGEMENT_TOUCH_TYPES = frozenset(
     {
         "content_download",

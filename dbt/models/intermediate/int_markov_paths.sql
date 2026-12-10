@@ -1,3 +1,5 @@
+{# One row per account, not per opportunity. A buying committee is one chain.
+   Scoring each deal would count the same meeting once per opportunity. #}
 with lookbacks as (
     {% for days in var('lookback_days_list') %}
         select {{ days }} as lookback_days

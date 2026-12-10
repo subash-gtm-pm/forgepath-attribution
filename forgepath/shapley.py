@@ -64,6 +64,9 @@ def shapley_for_set(channel_set: frozenset[str], rate: RateFn) -> dict[str, floa
             previous_value = current_value
     for channel in marginals:
         marginals[channel] /= n_perms
+        # A negative marginal would make a channel owe money back. Credit has
+        # to stay non-negative so the later renormalisation can still assign
+        # every dollar of the account to someone.
         if marginals[channel] < 0:
             marginals[channel] = 0.0
     total = sum(marginals.values())

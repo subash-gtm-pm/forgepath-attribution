@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.1
+
+Documentation only. No change to credit rules, the simulator, or the marts.
+
+- README rewritten for a recruiter skim and an engineer read: plain-English
+  opening, data flow with file names, synthetic-data notes, reproduce
+  commands next to the measured numbers, decisions, limitations, and a glossary.
+- `docs/decisions.md` records the choices that are easy to "fix" and shouldn't be.
+- Why-comments on the residue rule, the W-shape fallback, Shapley clipping,
+  identity priority, and why ad clicks have no cookie.
+
 ## 1.0.0
 
 First public slice of Forgepath for the fictional company Lumenforge.

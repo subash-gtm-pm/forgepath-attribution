@@ -40,6 +40,9 @@ anchors as (
         opportunities.industry,
         scopes.scope_name,
         lookbacks.lookback_days,
+        {# Sourced stops at create, so a meeting booked afterwards cannot
+           "source" the deal. Open deals have no close, so influenced uses
+           end-of-day as-of rather than dropping them from pipeline. #}
         case
             when scopes.scope_name = 'sourced' then opportunities.created_at
             when opportunities.close_date is not null then opportunities.close_date

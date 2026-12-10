@@ -435,6 +435,8 @@ def _add_click(world: World, ctx: AccountCtx | None, when: datetime, campaign_id
             "cost": camp["cpc"],
             "gclid": gclid,
             "li_fat_id": li_fat_id,
+            # The ad platform does not know the site cookie. Null here is what
+            # forces the warehouse to stitch the click through gclid or li_fat_id.
             "cookie_id": None,
             "utm_source": camp["utm_source"],
             "utm_medium": camp["utm_medium"],
@@ -1359,7 +1361,12 @@ def write_world(world: World, raw_dir: Path = RAW_DIR) -> dict:
 
 
 def write_empty_credits(path: Path = CREDITS_PATH) -> None:
-    """Placeholder so dbt can build before the data-driven job runs."""
+    """Write a typed empty parquet so dbt's first pass can open the source.
+
+    The hook always ``read_parquet``s this path. Scoring has not run yet on
+    a fresh demo, and a missing file fails the build before journeys exist.
+    Overwriting on every generate also drops a stale score from an older seed.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
     empty = pd.DataFrame(
         {

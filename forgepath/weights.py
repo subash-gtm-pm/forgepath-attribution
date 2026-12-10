@@ -30,7 +30,14 @@ class Touch:
 
 
 def _finalize(raw: list[float]) -> list[float]:
-    """Make weights sum to exactly 1. Residue lands on the largest weight."""
+    """Force the weights to sum to 1.
+
+    A controller checks that attributed dollars equal booked revenue. A
+    leftover 1e-16 would fail that check, so the floating-point residue is
+    parked on the largest weight. Ties go to the earlier touch (the ``-i``
+    in the key) so the same journey does not move a penny when the input
+    order changes.
+    """
     if not raw:
         raise ValueError("an opportunity with an empty touch list has no weights")
     total = sum(raw)
@@ -44,6 +51,8 @@ def _finalize(raw: list[float]) -> list[float]:
 
 
 def _ordered(touches: list[Touch]) -> list[Touch]:
+    # touch_id breaks same-timestamp ties. Without it, first and last touch
+    # would depend on the order the extract happened to arrive in.
     return sorted(touches, key=lambda t: (t.occurred_at, t.touch_id))
 
 
@@ -79,6 +88,13 @@ def u_shaped(n: int) -> list[float]:
 
 
 def _lead_index(touches: list[Touch]) -> int:
+    """Earliest engagement, or a stand-in when the journey has none.
+
+    W-shape needs a middle milestone. If nobody downloaded, replied, or
+    booked, using the middle touch keeps the 30% from collapsing onto the
+    first click. Journeys of one or two touches have no middle, so the
+    stand-in is the first touch and the weights combine.
+    """
     for i, touch in enumerate(touches):
         if touch.touch_type in ENGAGEMENT_TOUCH_TYPES:
             return i

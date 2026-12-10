@@ -1,4 +1,6 @@
-{# Warehouse implementation of forgepath.weights. The fixture seed locks the two together. #}
+{# Warehouse implementation of forgepath.weights. The fixture seed locks the two together.
+   Residue is added to the largest credit for the same reason as weights._finalize:
+   attributed dollars have to equal the opportunity amount, not 0.999999 of it. #}
 {% macro attribution_select(relation) %}
 with base as (
     select

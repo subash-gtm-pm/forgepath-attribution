@@ -1,5 +1,9 @@
 # Architecture
 
+The short version, with the file names, is in the README under "How it works".
+This page is the grain, the identity order, and how the same SQL moves to
+Snowflake or BigQuery.
+
 Forgepath answers one finance question: of the closed-won dollars and the
 created pipeline, which channels get the credit, under rules a CMO can argue
 with and a reconciliation a controller can check.

@@ -16,6 +16,9 @@ bridges as (
     from {{ ref('int_identity_bridges') }} as bridges
 ),
 
+{# CRM account wins over email, then cookie, then click ids, then corporate
+   domain. Freemail is excluded from the domain step because gmail.com is not
+   a company. A meeting already logged in the CRM does not need a stitch. #}
 resolved as (
     select
         touches.touch_id,

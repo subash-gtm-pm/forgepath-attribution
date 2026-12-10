@@ -32,6 +32,11 @@ def collapse_consecutive(channels: tuple[str, ...] | list[str]) -> tuple[str, ..
 
 
 def parse_path(path: str | None) -> tuple[str, ...]:
+    """Split a ``' > '`` path. A null path arrives as the string ``nan``.
+
+    ``itertuples`` stringifies a SQL null, and treating that as a channel
+    named nan would invent a touch on accounts that had none.
+    """
     if path is None:
         return tuple()
     text = str(path).strip()
